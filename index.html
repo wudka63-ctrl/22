@@ -1,0 +1,128 @@
+<!Doctype html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#211336">
+  <title>Gierka</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Love Game">♡</a>
+      <span class="couple">vxdka <span>×</span> varle</span>
+    </header>
+
+    <section id="home" class="screen active">
+      <div class="hero-card">
+        <div class="main-photo">
+    <img src="img.jpg" alt="Our photo">
+      </div>
+        <p class="eyebrow">Malusia</p>
+        <h1>Super duper  <br><span> gierka :P</span></h1>
+        <p class="intro">z małymi wspomnieniami</p>
+        <div class="date-pill">Razem od <strong>11.10.2026</strong></div>
+        <button class="primary-btn" id="startBtn">ZACZNIJ GRE <span>→</span></button>
+      
+      </div>
+    </section>
+
+    <section id="menu" class="screen">
+      <div class="section-heading">
+        <p class="eyebrow">WYBIERZ SWÓJ LEVEL</p>
+        <h2>Nasz mały salon gier</h2>
+        <p>Ukończ mini gierki, by zebrać punkty!</p>
+      </div>
+      <div class="level-grid">
+        <button class="level-card" data-level="hearts">
+          <span class="level-icon">♥</span><strong>Łapanie serc</strong>
+          <small>Zdobądź tyle serc, ile tylko zdołasz :3 </small><span class="level-arrow">GRAJ →</span>
+        </button>
+        <button class="level-card" data-level="quiz">
+          <span class="level-icon">✦</span><strong>Jak dużo o nas wiesz?</strong>
+          <small>Mały quiz o nas</small><span class="level-arrow">GRAJ →</span>
+        </button>
+        <button class="level-card" data-level="memory">
+          <span class="level-icon">▣</span><strong>Gra na pamięć</strong>
+          <small>Znajdź pasujące pary </small><span class="level-arrow">GRAJ →</span>
+        </button>
+        <button class="level-card" data-level="gallery">
+          <span class="level-icon">♡</span><strong>Nasza galeria</strong>
+          <small>dodaj swoje ulubione zdjecia ;3.</small><span class="level-arrow">OTWÓRZ →</span>
+        </button>
+      </div>
+      <div class="score-strip"><span>TWOJE PUNKTY</span><strong id="menuScore">0</strong></div>
+      <button class="text-btn back-home">← Wróć do startu</button>
+    </section>
+
+    <section id="hearts" class="screen game-screen">
+      <div class="game-top"><button class="text-btn back-menu">← Poziom</button><span class="score-label">PUNKTY <b id="heartScore">0</b></span></div>
+      <div class="section-heading compact"><p class="eyebrow">POZIOM 01</p><h2>ŁAPANIE SERC</h2><p>Nacisnij serca zanim znikną!</p></div>
+      <div class="game-panel">
+        <div class="game-stats"><span>CZAS <b id="timer">20</b>s</span><span>Najwięcej <b id="heartBest">0</b></span></div>
+        <div id="heartField" class="heart-field"><p class="field-hint">Naciśnij start kiedy jesteś gotowy! ♡</p></div>
+        <button class="primary-btn" id="heartStart">Zacznij runde</button>
+        <p class="feedback" id="heartFeedback" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="quiz" class="screen game-screen">
+      <div class="game-top"><button class="text-btn back-menu">← Poziomy</button><span class="score-label">QUIZ</span></div>
+      <div class="section-heading compact"><p class="eyebrow">POZIOM 02</p><h2>Us w małych detalach</h2></div>
+      <div class="game-panel quiz-panel">
+        <div class="progress-track"><div id="quizProgress"></div></div>
+        <p class="question-count" id="questionCount">PYTANIE 1 / 5</p>
+        <h3 id="questionText">Ładowanie...</h3>
+        <div id="answers" class="answers"></div>
+        <p class="feedback" id="quizFeedback" aria-live="polite"></p>
+        <button type="button" class="primary-btn hidden" id="nextQuestion">
+    NASTĘPNE PYTANIE →
+</button>
+      </div>
+    </section>
+
+    <section id="memory" class="screen game-screen">
+      <div class="game-top"><button class="text-btn back-menu">← Poziomy</button><span class="score-label">Pary <b id="pairsFound">0</b>/6</span></div>
+      <div class="section-heading compact"><p class="eyebrow">POZIOM 03</p><h2>Gra w dopasowywanie</h2><p>Znajdź 6 pasujących par.</p></div>
+      <div class="game-panel">
+        <div id="memoryGrid" class="memory-grid"></div>
+        <p class="feedback" id="memoryFeedback" aria-live="polite">Wybierz dwie pary.</p>
+        <button class="secondary-btn" id="resetMemory">WYMIESZAJ KARTY</button>
+      </div>
+    </section>
+
+    <section id="gallery" class="screen">
+      <div class="game-top"><button class="text-btn back-menu">← Poziomy</button><span class="score-label">Nasze wspomnienia ♡</span></div>
+      <div class="section-heading compact"><p class="eyebrow">Mała ściana zdjęć</p><h2>Nasza galeria</h2><p>Dodaj zdjecia ze swojego urządzenia. Podobno maja zostac na przeglądarce xD.</p></div>
+      <div class="game-panel">
+        <label class="upload-btn">＋ DODAJ ZDJĘCIA<input id="photoInput" type="file" accept="image/*" multiple></label>
+        <div id="photoGrid" class="photo-grid">
+          <div class="empty-gallery">♡</div>
+        </div>
+        
+      </div>
+    </section>
+
+    <section id="ending" class="screen">
+      <div class="hero-card ending-card">
+        <div class="pixel-heart">♥</div>
+        <p class="eyebrow">BRAWO!</p>
+        
+        <p class="intro">zdobyłeś <strong id="finalScore">0</strong> punktów.</p>
+        <div class="personal-note">
+          <span>✦ wiadomość dla ciebie ✦</span>
+          <p id="customMessage"></p>
+        </div>
+        <button class="primary-btn" id="saveScore">Zapisz wynik</button>
+        <p id="saveStatus" class="feedback" aria-live="polite"></p>
+        <button class="text-btn" id="playAgain">ZAGRAJ PONOWNIE ↻</button>
+      </div>
+    </section>
+
+    <footer>Meow</footer>
+  </main>
+  <script src="game.js" defer></script>
+</body>
+</html>
